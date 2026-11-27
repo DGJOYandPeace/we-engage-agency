@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Edit Projects — We Engage Agency</title>
+<meta name="description" content="Tell us about your footage so we can scope your edits.">
+<!-- Unlisted by design: edit-only requests, where the client supplies the
+     footage. Not in the nav, footer or sitemap, noindex. Never shows a price or
+     an engagement name. David sends the scope and rate by email. Film and
+     standard engagements use /proposal.html instead. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/public/logos/wea-mark-round.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="navscrim" data-navscrim hidden></div>
+<header class="masthead">
+  <a class="masthead__mark" href="/" aria-label="We Engage Agency — home">
+    <img src="/public/logos/wea-mark-rectangle-transparent.png" alt="We Engage Agency">
+  </a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span class="nav__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav class="nav" id="primary-nav" data-open="false">
+    <a href="/">Home</a>
+    <a href="/education.html">Education</a>
+    <a href="/healthcare.html">Healthcare</a>
+    <a href="/work.html">Work</a>
+    <a href="/#offer">Offer</a>
+    <a href="/about.html">About</a>
+    <a class="btn btn--primary" href="/contact.html">Book a Discovery Call</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="pagehead">
+    <div class="shell">
+      <p class="eyebrow">Edit projects</p>
+      <h1 style="font-size:var(--step-4)">Tell us about your footage</h1>
+      <p class="lede">Your answers help us scope your edits and set the right rate. Five minutes is plenty. Don't worry if you're unsure of something, "not sure yet" is a fine answer.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="split" style="align-items:start">
+        <div class="split__text">
+
+          <form class="form brief" id="editintake" novalidate
+                data-endpoint="https://usebasin.com/f/d407cce43edb"
+                data-fallback-email="hi@weengageagency.com">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                   aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <fieldset class="brief__section">
+              <legend class="brief__title">About you</legend>
+              <div class="field" id="e1-field">
+                <label for="e1">Name</label>
+                <input type="text" id="e1" name="name" autocomplete="name" required>
+                <span class="field__error">Please fill this in.</span>
+              </div>
+              <div class="field" id="e2-field">
+                <label for="e2">Email</label>
+                <input type="email" id="e2" name="email" autocomplete="email" required>
+                <span class="field__error">Please add a valid email address.</span>
+              </div>
+              <div class="field">
+                <label for="e3">Phone <span class="opt">(optional)</span></label>
+                <input type="tel" id="e3" name="phone" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="e4">Business or project name <span class="opt">(optional)</span></label>
+                <input type="text" id="e4" name="business" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="e5">Website or social link <span class="opt">(optional)</span></label>
+                <input type="url" id="e5" name="website">
+              </div>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Your footage</legend>
+              <fieldset class="choices" data-req="true" data-name="footage_recorded">
+                <legend>Is your footage already recorded?</legend>
+                <label class="check"><input type="radio" name="footage_recorded" value="Yes, all of it"><span>Yes, all of it</span></label>
+                <label class="check"><input type="radio" name="footage_recorded" value="Some of it"><span>Some of it</span></label>
+                <label class="check"><input type="radio" name="footage_recorded" value="Still developing"><span>Still developing</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <div class="field">
+                <label for="e6">About how many clips, and how long in total? <span class="opt">(optional)</span></label>
+                <textarea id="e6" name="footage_amount" rows="3"></textarea>
+              </div>
+              <fieldset class="choices" data-name="shot_on">
+                <legend>What was it shot on? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="checkbox" name="shot_on" value="Phone"><span>Phone</span></label>
+                <label class="check"><input type="checkbox" name="shot_on" value="Camera"><span>Camera</span></label>
+                <label class="check"><input type="checkbox" name="shot_on" value="Webcam or screen recording"><span>Webcam or screen recording</span></label>
+                <label class="check"><input type="checkbox" name="shot_on" value="Not sure"><span>Not sure</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <div class="field">
+                <label for="e7">Link to your footage or a sample <span class="opt">(optional)</span></label>
+                <input type="url" id="e7" name="footage_link">
+                <span class="field__hint">Google Drive, Dropbox, WeTransfer or iCloud. Make sure the link is viewable.</span>
+              </div>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Where it will live</legend>
+              <fieldset class="choices" data-name="shared_on">
+                <legend>Where will these videos be shared? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="checkbox" name="shared_on" value="Instagram"><span>Instagram</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="TikTok"><span>TikTok</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="YouTube"><span>YouTube</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="LinkedIn"><span>LinkedIn</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="My website"><span>My website</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="Email"><span>Email</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="Events or presentations"><span>Events or presentations</span></label>
+                <label class="check"><input type="checkbox" name="shared_on" value="Other"><span>Other</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <fieldset class="choices" data-name="formats">
+                <legend>Which formats do you need? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="checkbox" name="formats" value="Vertical 9:16"><span>Vertical 9:16</span></label>
+                <label class="check"><input type="checkbox" name="formats" value="Horizontal 16:9"><span>Horizontal 16:9</span></label>
+                <label class="check"><input type="checkbox" name="formats" value="Square 1:1"><span>Square 1:1</span></label>
+                <label class="check"><input type="checkbox" name="formats" value="Not sure"><span>Not sure</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <fieldset class="choices" data-name="ongoing_or_campaign">
+                <legend>Are these for ongoing content or a single campaign or launch? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="ongoing_or_campaign" value="Ongoing"><span>Ongoing</span></label>
+                <label class="check"><input type="radio" name="ongoing_or_campaign" value="One campaign"><span>One campaign</span></label>
+                <label class="check"><input type="radio" name="ongoing_or_campaign" value="Not sure"><span>Not sure</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Words</legend>
+              <fieldset class="choices" data-name="script">
+                <legend>Do you have a script or talking points? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="script" value="Full script"><span>Full script</span></label>
+                <label class="check"><input type="radio" name="script" value="Talking points"><span>Talking points</span></label>
+                <label class="check"><input type="radio" name="script" value="Neither yet"><span>Neither yet</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <fieldset class="choices" data-name="captions">
+                <legend>Do you want captions or subtitles? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="captions" value="Captions"><span>Captions</span></label>
+                <label class="check"><input type="radio" name="captions" value="Subtitles in another language"><span>Subtitles in another language</span></label>
+                <label class="check"><input type="radio" name="captions" value="No"><span>No</span></label>
+                <label class="check"><input type="radio" name="captions" value="Not sure"><span>Not sure</span></label>
+                <div class="field" id="sub-lang" hidden>
+                  <label for="sub-lang-in">Which language?</label>
+                  <input type="text" id="sub-lang-in" name="subtitle_language" disabled>
+                </div>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <fieldset class="choices" data-name="voiceover_text">
+                <legend>Need a voiceover or on-screen text? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="checkbox" name="voiceover_text" value="Voiceover"><span>Voiceover</span></label>
+                <label class="check"><input type="checkbox" name="voiceover_text" value="On-screen text"><span>On-screen text</span></label>
+                <label class="check"><input type="checkbox" name="voiceover_text" value="Neither"><span>Neither</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Look and sound</legend>
+              <fieldset class="choices" data-name="brand_assets">
+                <legend>Do you have a logo, brand colors and fonts? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="brand_assets" value="Yes, I'll share them"><span>Yes, I'll share them</span></label>
+                <label class="check"><input type="radio" name="brand_assets" value="Partly"><span>Partly</span></label>
+                <label class="check"><input type="radio" name="brand_assets" value="No"><span>No</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <div class="field">
+                <label for="e8">Link to any videos you love as a reference <span class="opt">(optional)</span></label>
+                <textarea id="e8" name="references" rows="3"></textarea>
+              </div>
+              <fieldset class="choices" data-name="music">
+                <legend>Music <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="music" value="I'll supply music I have rights to"><span>I'll supply music I have rights to</span></label>
+                <label class="check"><input type="radio" name="music" value="Please source license-ready music"><span>Please source license-ready music</span></label>
+                <label class="check"><input type="radio" name="music" value="Not sure"><span>Not sure</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Volume and timing</legend>
+              <fieldset class="choices" data-name="edits_to_start">
+                <legend>How many edits do you want to start with? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="edits_to_start" value="1"><span>1</span></label>
+                <label class="check"><input type="radio" name="edits_to_start" value="3"><span>3</span></label>
+                <label class="check"><input type="radio" name="edits_to_start" value="5"><span>5</span></label>
+                <label class="check"><input type="radio" name="edits_to_start" value="6 or more"><span>6 or more</span></label>
+                <label class="check"><input type="radio" name="edits_to_start" value="Not sure"><span>Not sure</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <fieldset class="choices" data-name="more_to_follow">
+                <legend>Will more follow over the next 6 months? <span class="opt">(optional)</span></legend>
+                <label class="check"><input type="radio" name="more_to_follow" value="Yes"><span>Yes</span></label>
+                <label class="check"><input type="radio" name="more_to_follow" value="Maybe"><span>Maybe</span></label>
+                <label class="check"><input type="radio" name="more_to_follow" value="No"><span>No</span></label>
+                <span class="field__error">Please choose one.</span>
+              </fieldset>
+              <div class="field">
+                <label for="e9">When does the first edit need to publish? <span class="opt">(optional)</span></label>
+                <input type="date" id="e9" name="first_publish">
+              </div>
+              <div class="field">
+                <label for="e10">Who signs off on the final cut? <span class="opt">(optional)</span></label>
+                <input type="text" id="e10" name="signoff">
+              </div>
+            </fieldset>
+            <fieldset class="brief__section">
+              <legend class="brief__title">Anything else</legend>
+              <div class="field">
+                <label for="e11">Anything else we should know? <span class="opt">(optional)</span></label>
+                <textarea id="e11" name="anything_else" rows="3"></textarea>
+              </div>
+            </fieldset>
+            <div class="field consent" id="consent-field">
+              <label class="check"><input type="checkbox" id="consent" name="consent" value="Yes"><span>I own, or have permission to use, all footage, music and images I'm sharing.</span></label>
+              <span class="field__error">Please confirm to continue.</span>
+            </div>
+
+            <button class="btn btn--primary" type="submit">Send my answers <span class="arr">&rarr;</span></button>
+          </form>
+
+          <div class="callout" id="editintake-done" hidden style="margin-top:2rem">
+            <h2 style="font-size:var(--step-2);margin:0 0 0.5rem">Got it.</h2>
+            <p>Thank you. David will review your answers and send your scope and rate by email. If you'd like to talk it through first, you can <a href="https://calendly.com/weengageagencycalls/30min" target="_blank" rel="noopener">book a call</a>.</p>
+          </div>
+
+        </div>
+
+        <div class="split__media">
+          <div class="callout">
+            <p>Share a link to your footage instead of uploading it. Google Drive, Dropbox, WeTransfer and iCloud all work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__grid">
+      <div class="foot__sig">
+        <p style="margin:0">We Engage Agency<br>Altadena, California</p>
+      </div>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="/education.html">Education</a>
+        <a href="/healthcare.html">Healthcare</a>
+        <a href="/work.html">Work</a>
+        <a href="/village-treasures.html">Village Treasures</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__bottom">
+      <p style="margin:0">&copy; <span id="year">2026</span> We Engage Agency. Founded 2015.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>

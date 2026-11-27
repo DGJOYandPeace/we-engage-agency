@@ -94,20 +94,23 @@
             </fieldset>
 
             <fieldset class="pstep" data-step="3" hidden>
-              <legend class="brief__title">The shape of it</legend>
+              <legend class="brief__title">The kind of work</legend>
               <fieldset class="choices">
-                <legend>Which describes it best?</legend>
-                <label class="check"><input type="radio" name="shape" value="One moment"><span>One moment</span></label>
-                <label class="check"><input type="radio" name="shape" value="A project with a timeline"><span>A project with a timeline</span></label>
-                <label class="check"><input type="radio" name="shape" value="Ongoing, all year"><span>Ongoing, all year</span></label>
-                <label class="check"><input type="radio" name="shape" value="We have our own crew and need a producer"><span>We have our own crew and need a producer</span></label>
-                <label class="check"><input type="radio" name="shape" value="Not sure yet"><span>Not sure yet</span></label>
+                <legend>How would you describe the project?</legend>
+                <p class="choices__help">Pick the closest one. If two fit, pick the bigger.</p>
+                <label class="check"><input type="radio" name="project_type" value="One moment"><span><b>One moment, one film</b><small>A single event or milestone, such as a grand opening, a ribbon cutting, a launch or a fundraiser. We film it in one day and deliver one film.</small></span></label>
+                <label class="check"><input type="radio" name="project_type" value="A project over weeks or months"><span><b>A project that unfolds over weeks or months</b><small>It has a start, a finish and stages in between, such as an enrollment season, a capital campaign or a product rollout. It usually means several people on camera, more than one place to film, and more than one film day.</small></span></label>
+                <label class="check"><input type="radio" name="project_type" value="Ongoing, all year"><span><b>Ongoing films all year</b><small>New films on a regular rhythm, such as monthly updates, a season of stories or a steady content calendar.</small></span></label>
+                <label class="check"><input type="radio" name="project_type" value="We have our own crew and need a producer"><span><b>We have our own crew and need a producer</b><small>Your team films and edits. You need an experienced producer to plan the story, build the shot list, lead the interviews and keep the project on track.</small></span></label>
+                <label class="check"><input type="radio" name="project_type" value="Not sure yet"><span><b>Not sure yet</b><small>That is fine. We will help you sort it out on the call.</small></span></label>
               </fieldset>
               <fieldset class="choices">
-                <legend>Is the story clear?</legend>
-                <label class="check"><input type="radio" name="story_clarity" value="It is clear"><span>It is clear</span></label>
-                <label class="check"><input type="radio" name="story_clarity" value="We would like to shape it with you"><span>We would like to shape it with you</span></label>
-                <label class="check"><input type="radio" name="story_clarity" value="Not sure yet"><span>Not sure yet</span></label>
+                <legend>How much of the story is already defined?</legend>
+                <p class="choices__help">A producer works with you to find the story: who to interview, what to ask, how the film is built. It happens before anyone films.</p>
+                <label class="check"><input type="radio" name="story_help" value="Defined, needs filming and editing"><span><b>The story is defined</b><small>You know who is in the film and what it says. You need it filmed and edited.</small></span></label>
+                <label class="check"><input type="radio" name="story_help" value="Needs a producer to work it out with us"><span><b>We need a producer to work it out with us</b><small>You know the goal, but not yet who to interview, what to ask or how the film should flow. We plan that together before filming.</small></span></label>
+                <label class="check"><input type="radio" name="story_help" value="Starting from scratch, strategy first"><span><b>We are starting from scratch</b><small>The idea is still forming. We would begin with a paid strategy session to define the story and the plan together.</small></span></label>
+                <label class="check"><input type="radio" name="story_help" value="Not sure yet"><span><b>Not sure yet</b></span></label>
               </fieldset>
               <div class="field">
                 <label for="p-package">Leaning toward an engagement? <span class="opt">(optional)</span></label>

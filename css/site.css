@@ -1720,3 +1720,18 @@ p.tier__proof a:hover { color: var(--tone); }
 .pnav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .pnav [hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .progress__bar { transition: none; } }
+
+/* =========================================================================
+   Fixes, 2026-11-27
+   1. The hidden attribute must always win. .form is display:grid, and a class
+      selector beats the browser's own [hidden] rule, so "form.hidden = true"
+      left every form on screen next to its own thank-you message.
+   2. .brief fieldset { margin: 0 } outranked .choices, so grouped questions
+      ran into each other. Spacing restated at the higher specificity.
+   3. Choices can carry a one-line explanation under the label.
+   ========================================================================= */
+[hidden] { display: none !important; }
+.brief .choices { margin: 0 0 1.8rem; }
+.check span b { display: block; font-weight: 500; color: var(--bone); }
+.check span small { display: block; margin-top: 0.2rem; font-size: var(--step--1); line-height: 1.5; color: var(--bone-faint); }
+.brief .choices__help { margin: -0.2rem 0 0.9rem; font-size: var(--step--1); color: var(--bone-faint); line-height: 1.5; }

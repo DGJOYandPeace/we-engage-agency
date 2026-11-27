@@ -96,6 +96,15 @@ the answers and offers them by email. Ends on a confirmation screen, never a
 price. Not yet linked from the offer cards: wiring the second CTA is a
 separate decision.
 
+### `/edit-intake/` — edit-only intake
+Unlisted, `noindex`, not in nav, footer or sitemap. For clients who supply their
+own footage; David scopes and quotes from the answers. No prices, no engagement
+names, no file uploads (a shared link instead). Posts to the same Basin endpoint
+with subject "New edit intake: name / business". `/proposal.html` is the
+counterpart for film and standard engagements; do not mix the two. Open: an
+edit length cap, the response-time promise (the page promises none), and whether
+to link it from anywhere. Edit-only intake lives at /edit-intake/, unlisted, no prices.
+
 ### `/worker/`
 Cloudflare Worker source. Pricing config is **not** committed; it is injected
 as an environment secret. See `worker/README.md`.
@@ -136,6 +145,10 @@ Root-absolute asset paths, because Pages serves it at whatever URL was missed.
    refuses to play what Chrome plays fine.
 9. **Pages cannot send cache headers.** `?v=N` on an asset URL is the only thing
    that expires it. Bump paired assets together.
+9a. **Every form must deliver or say it did not.** A form hides itself on
+    success (the global `[hidden]` rule makes that work), times out after 15
+    seconds, and on any failure keeps the answers and offers them by email.
+    Never show a thank-you for a failed send.
 10. **The domain is hardcoded in every `<head>`** — canonical, `og:url`,
     `og:image`. Absolute by necessity. A domain move is an edit in all of them.
 11. **A quote is only ever delivered by email, and David approves every one.**

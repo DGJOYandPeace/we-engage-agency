@@ -128,7 +128,9 @@ These were decided. They are not in this repo, on purpose or by accident.
 
 ## 6. Open work
 
-1. `/proposal.html` is BUILT (2026-11-27, Basin, no price shown). Still to do:
+1. `/edit-intake/` is BUILT (2026-11-27, unlisted, edit-only, no prices). Open:
+   length cap, response-time promise, where to link it.
+   `/proposal.html` is BUILT (2026-11-27, Basin, no price shown). Still to do:
    decide whether to relink the second CTA on the offer cards (four links were
    removed earlier because they 404ed).
 2. Build and deploy the quote Worker, after the pricing formula is worked out

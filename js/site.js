@@ -260,6 +260,18 @@
     io.observe(slot);
   });
 
+  /* ---------- One way to post a form ----------
+     A request that never answers used to leave the button on "Sending..."
+     forever. Every form now gives the network 15 seconds and then takes the
+     failure path, which keeps the answers and offers them by email. */
+  var postForm = function (endpoint, body) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+    return fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body, signal: ctl ? ctl.signal : undefined })
+      .then(function (res) { if (timer) clearTimeout(timer); if (!res.ok) throw new Error("HTTP " + res.status); return res; },
+            function (err) { if (timer) clearTimeout(timer); throw err; });
+  };
+
   /* ---------- Failed-send fallback (qualify and feedback) ----------
      These two forms used to show "thank you" even when the POST failed, which
      silently lost whatever was typed. On failure the form now stays, the
@@ -329,8 +341,8 @@
       if (btn) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = "Sending\u2026"; }
       var old = qualify.parentNode.querySelector(".send-failed"); if (old) old.hidden = true;
 
-      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
-        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); finish(); })
+      postForm(endpoint, body)
+        .then(function () { finish(); })
         .catch(failed);
     });
   }
@@ -432,8 +444,8 @@
       if (btn) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = "Sending\u2026"; }
       var old = feedback.parentNode.querySelector(".send-failed"); if (old) old.hidden = true;
 
-      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
-        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); finish(); })
+      postForm(endpoint, body)
+        .then(function () { finish(); })
         .catch(failed);
     });
   }
@@ -552,8 +564,8 @@
       if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
       var hide = document.getElementById("brief-failed"); if (hide) hide.hidden = true;
 
-      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
-        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); done(); })
+      postForm(endpoint, body)
+        .then(function () { done(); })
         .catch(failed);
     });
   }
@@ -703,9 +715,105 @@
       if (send) { send.disabled = true; send.textContent = "Sending\u2026"; }
       var hide = document.getElementById("proposal-failed"); if (hide) hide.hidden = true;
 
-      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
-        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); done(); })
+      postForm(endpoint, body)
+        .then(function () { done(); })
         .catch(failed);
+    });
+  }
+
+  /* ---------- Edit-only intake (edit-intake/) ----------
+     For clients who supply their own footage. Required: name, email, whether
+     the footage is recorded, and the rights confirmation. Everything else is
+     optional and sent only when answered. No prices, no engagement names.
+     A failed or slow send keeps the answers and offers them by email. */
+  var edit = document.getElementById("editintake");
+  if (edit) {
+    var eName = { el: edit.querySelector('input[name="name"]'), box: document.getElementById("e1-field") };
+    var eMail = { el: edit.querySelector('input[name="email"]'), box: document.getElementById("e2-field"), mail: true };
+    var eFoot = edit.querySelector('fieldset[data-name="footage_recorded"]');
+    var eConsent = document.getElementById("consent");
+    var eConsentBox = document.getElementById("consent-field");
+    var eOk = function (f) {
+      var v = String(f.el.value).trim();
+      return f.mail ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : !!v;
+    };
+    [eName, eMail].forEach(function (f) {
+      if (f.el && f.box) f.el.addEventListener("input", function () { if (eOk(f)) f.box.removeAttribute("data-invalid"); });
+    });
+    if (eFoot) eFoot.addEventListener("change", function () { eFoot.removeAttribute("data-invalid"); });
+    if (eConsent) eConsent.addEventListener("change", function () { if (eConsent.checked && eConsentBox) eConsentBox.removeAttribute("data-invalid"); });
+
+    /* A language field appears only when subtitles in another language is chosen. */
+    var subRow = document.getElementById("sub-lang");
+    var subIn = document.getElementById("sub-lang-in");
+    edit.querySelectorAll('input[name="captions"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        var on = r.value === "Subtitles in another language" && r.checked;
+        if (subRow) subRow.hidden = !on;
+        if (subIn) subIn.disabled = !on;
+      });
+    });
+
+    edit.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var trap = edit.querySelector('input[name="_gotcha"]');
+      if (trap && trap.value) return;
+
+      var first = null;
+      [eName, eMail].forEach(function (f) {
+        if (!f.el || !f.box) return;
+        if (eOk(f)) { f.box.removeAttribute("data-invalid"); return; }
+        f.box.setAttribute("data-invalid", "true");
+        if (!first) first = f.el;
+      });
+      if (eFoot) {
+        if (eFoot.querySelector("input:checked")) eFoot.removeAttribute("data-invalid");
+        else { eFoot.setAttribute("data-invalid", "true"); if (!first) first = eFoot.querySelector("input"); }
+      }
+      if (eConsent && eConsentBox) {
+        if (eConsent.checked) eConsentBox.removeAttribute("data-invalid");
+        else { eConsentBox.setAttribute("data-invalid", "true"); if (!first) first = eConsent; }
+      }
+      if (first) {
+        first.focus();
+        first.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+        return;
+      }
+
+      var data = {}, lists = {};
+      new FormData(edit).forEach(function (v, k) {
+        if (k === "_gotcha") return;
+        v = String(v).trim();
+        if (!v) return;
+        if (k === "shot_on" || k === "shared_on" || k === "formats" || k === "voiceover_text") { (lists[k] = lists[k] || []).push(v); }
+        else data[k] = v;
+      });
+      Object.keys(lists).forEach(function (k) { data[k] = lists[k].join(", "); });
+
+      var subject = "New edit intake: " + data.name + (data.business ? " / " + data.business : "");
+      var body = new URLSearchParams(), lines = [];
+      body.append("_subject", subject);
+      Object.keys(data).forEach(function (k) {
+        body.append(k, data[k]);
+        lines.push(k.replace(/_/g, " ") + ": " + data[k]);
+      });
+
+      var btn = edit.querySelector('button[type="submit"]');
+      var failed = function () { sendFailure(edit, "Edit intake", lines.join("\n")); };
+      var done = function () {
+        edit.hidden = true;
+        var d = document.getElementById("editintake-done");
+        if (d) {
+          d.hidden = false;
+          d.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+        }
+      };
+      var endpoint = edit.getAttribute("data-endpoint");
+      if (!endpoint) { failed(); return; }
+      if (btn) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      var old = edit.parentNode.querySelector(".send-failed"); if (old) old.hidden = true;
+
+      postForm(endpoint, body).then(done).catch(failed);
     });
   }
 
@@ -1077,13 +1185,8 @@
       var body = new URLSearchParams();
       Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
 
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: body
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
+      postForm(endpoint, body)
+        .then(function () {
           revealBooking(data);
         })
         .catch(function () {
