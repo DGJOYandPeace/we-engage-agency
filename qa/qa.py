@@ -55,5 +55,18 @@ with sync_playwright() as p:
     pg.fill("#b-name","T"); pg.fill("#b-email","t@example.com"); pg.fill("#b-org","O"); pg.fill("#b-goal","G")
     pg.click("button[type=submit]"); pg.wait_for_timeout(400)
     chk(pg.is_visible("#brief-failed") and not pg.is_visible("#brief-done") and "name: T" in pg.input_value("#brief-copy"),"failed send keeps answers, no false success")
+    # qualify and feedback: failure must not show success, answers kept
+    for page,fid,done in (("qualify.html","qualify","#qualify-done"),("feedback.html","feedback","#feedback-done")):
+        pg.goto(B+"/"+page); pg.wait_for_timeout(200)
+        pg.unroute_all(); pg.route("https://usebasin.com/**",lambda r:r.fulfill(status=500,body="x"))
+        if fid=="feedback":
+            pg.fill("#who","T"); pg.fill("#org","O"); pg.check('input[name=may_share][value=no]')
+        else:
+            pg.fill('#qualify textarea >> nth=0',"hello")
+        pg.click(f"#{fid} button[type=submit]"); pg.wait_for_timeout(400)
+        chk(pg.is_visible(f"#{fid}-copy") and not pg.is_visible(done) and pg.is_visible(f"#{fid}"),f"{fid}: failure keeps form, shows copy, no false success")
+        pg.unroute_all(); pg.route("https://usebasin.com/**",lambda r:r.fulfill(status=200,body="{}",content_type="application/json"))
+        pg.click(f"#{fid} button[type=submit]"); pg.wait_for_timeout(400)
+        chk(pg.is_visible(done),f"{fid}: success shown on 200")
     br.close()
 print("FAILS:",fails); sys.exit(1 if fails else 0)

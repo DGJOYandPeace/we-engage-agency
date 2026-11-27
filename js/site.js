@@ -260,6 +260,33 @@
     io.observe(slot);
   });
 
+  /* ---------- Failed-send fallback (qualify and feedback) ----------
+     These two forms used to show "thank you" even when the POST failed, which
+     silently lost whatever was typed. On failure the form now stays, the
+     button comes back, and the answers are offered as an email to send by
+     hand. The brief page does the same with its own markup. */
+  var sendFailure = function (form, subject, text) {
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn && btn.dataset.label) { btn.disabled = false; btn.innerHTML = btn.dataset.label; }
+    var box = form.parentNode.querySelector(".send-failed");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "callout send-failed";
+      box.style.marginTop = "1.5rem";
+      box.setAttribute("role", "alert");
+      box.innerHTML = '<p><strong>That did not send.</strong> Nothing was lost. Please email your answers to ' +
+        '<a class="send-failed__mail" href="mailto:hi@weengageagency.com">hi@weengageagency.com</a>, or copy them from here.</p>' +
+        '<label class="sr-only" for="' + form.id + '-copy">Your answers</label>' +
+        '<textarea id="' + form.id + '-copy" rows="8" readonly style="width:100%;margin-top:0.75rem"></textarea>';
+      form.insertAdjacentElement("afterend", box);
+    }
+    box.querySelector("textarea").value = text;
+    box.querySelector(".send-failed__mail").href = "mailto:hi@weengageagency.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(text.slice(0, 1800));
+    box.hidden = false;
+    box.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+  };
+
   /* ---------- Call prep (qualify.html) ----------
      This used to score answers into a recommended tier. That logic has moved
      to the Worker, where the proposal is computed, and taking it out of the
@@ -277,10 +304,13 @@
       var trap = qualify.querySelector('input[name="_gotcha"]');
       if (trap && trap.value) return;
 
-      var body = new URLSearchParams();
+      var body = new URLSearchParams(), lines = [];
       body.append("_subject", "Call prep notes");
       new FormData(qualify).forEach(function (v, k) {
-        if (k !== "_gotcha") body.append(k, String(v).trim() || "blank");
+        if (k === "_gotcha") return;
+        var val = String(v).trim() || "blank";
+        body.append(k, val);
+        lines.push(k.replace(/_/g, " ") + ": " + val);
       });
 
       var done = document.getElementById("qualify-done");
@@ -293,13 +323,15 @@
       };
 
       var endpoint = qualify.getAttribute("data-endpoint");
-      if (!endpoint) { finish(); return; }
       var btn = qualify.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      var failed = function () { sendFailure(qualify, "Call prep notes", lines.join("\n")); };
+      if (!endpoint) { failed(); return; }
+      if (btn) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      var old = qualify.parentNode.querySelector(".send-failed"); if (old) old.hidden = true;
 
       fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
         .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); finish(); })
-        .catch(function () { finish(); });
+        .catch(failed);
     });
   }
 
@@ -392,13 +424,17 @@
       };
 
       var endpoint = feedback.getAttribute("data-endpoint");
-      if (!endpoint) { finish(); return; }
       var btn = feedback.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      var lines = [];
+      body.forEach(function (v, k) { if (k !== "_subject") lines.push(k.replace(/_/g, " ") + ": " + v); });
+      var failed = function () { sendFailure(feedback, "Client reflection", lines.join("\n")); };
+      if (!endpoint) { failed(); return; }
+      if (btn) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      var old = feedback.parentNode.querySelector(".send-failed"); if (old) old.hidden = true;
 
       fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
         .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); finish(); })
-        .catch(function () { finish(); });
+        .catch(failed);
     });
   }
 
