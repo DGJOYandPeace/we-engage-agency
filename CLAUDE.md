@@ -89,8 +89,12 @@ date, so Rule 4's consent trail starts at the source. Validation is in
 marks every gap at once.
 
 ### `/proposal.html` — the proposal builder
-Public, `noindex`. Stepped form with a progress bar. Accepts `?package=` to
-preselect. Posts to the Worker. Ends on a confirmation screen, never a price.
+Public, `noindex`, built 2026-11-27. Six steps that mirror the nine discovery-call
+questions, with a progress bar. Accepts `?package=` to preselect. For now it
+posts to Basin like the other forms (the Worker was lost); a failed send keeps
+the answers and offers them by email. Ends on a confirmation screen, never a
+price. Not yet linked from the offer cards: wiring the second CTA is a
+separate decision.
 
 ### `/worker/`
 Cloudflare Worker source. Pricing config is **not** committed; it is injected
@@ -134,9 +138,10 @@ Root-absolute asset paths, because Pages serves it at whatever URL was missed.
    that expires it. Bump paired assets together.
 10. **The domain is hardcoded in every `<head>`** — canonical, `og:url`,
     `og:image`. Absolute by necessity. A domain move is an edit in all of them.
-11. **A quote is only ever delivered by email.** `proposal.html` never renders
-    a figure on screen. The Worker computes it, emails David immediately, and
-    emails the prospect ten minutes later unless David holds it.
+11. **A quote is only ever delivered by email, and David approves every one.**
+    `proposal.html` never renders a figure on screen. Decided 2026-11-27:
+    every quote goes to David as a draft to approve and nothing auto-sends to
+    the prospect. This replaces the earlier ten-minute auto-send.
 12. **No em dashes in new copy.** House style. Existing copy still carries
     them; quotes from clients are never restyled, whatever the house says.
 13. **Do not frame the client as struggling to say it, or film as only

@@ -558,6 +558,157 @@
     });
   }
 
+  /* ---------- Proposal request (proposal.html) ----------
+     Six steps that mirror the nine discovery-call questions, so a call and
+     the form produce the same answers. Required: what is happening, and
+     name, email and organization on the last step. Everything else is
+     optional and sent only when filled in.
+
+     This page never computes or shows a price. The answers go to David as an
+     email; he writes the proposal and sends it himself. Nothing auto-sends.
+     A failed send keeps the answers and offers them as an email. */
+  var proposal = document.getElementById("proposal");
+  if (proposal) {
+    var steps = proposal.querySelectorAll(".pstep");
+    var total = steps.length, at = 0;
+    var back = document.getElementById("p-back");
+    var next = document.getElementById("p-next");
+    var send = document.getElementById("p-send");
+    var bar = document.getElementById("p-bar");
+    var plabel = document.getElementById("p-label");
+    var pprog = document.getElementById("p-progress");
+    var pPack = document.getElementById("p-package");
+    var pReq = {
+      0: [{ el: document.getElementById("p-what"), box: document.getElementById("p-what-field") }],
+      5: [
+        { el: document.getElementById("p-name"), box: document.getElementById("p-name-field") },
+        { el: document.getElementById("p-email"), box: document.getElementById("p-email-field"), mail: true },
+        { el: document.getElementById("p-org"), box: document.getElementById("p-org-field") }
+      ]
+    };
+    var pOk = function (f) {
+      var v = String(f.el.value).trim();
+      return f.mail ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : !!v;
+    };
+    Object.keys(pReq).forEach(function (k) {
+      pReq[k].forEach(function (f) {
+        if (!f.el || !f.box) return;
+        f.el.addEventListener("input", function () { if (pOk(f)) f.box.removeAttribute("data-invalid"); });
+      });
+    });
+    try {
+      var pwant = new URLSearchParams(location.search).get("package");
+      if (pwant && pPack && pPack.querySelector('option[value="' + pwant.replace(/[^a-z-]/g, "") + '"]')) pPack.value = pwant;
+    } catch (err) {}
+
+    var show = function (i, focus) {
+      at = Math.max(0, Math.min(total - 1, i));
+      steps.forEach(function (st, n) { st.hidden = n !== at; });
+      if (back) back.hidden = at === 0;
+      if (next) next.hidden = at === total - 1;
+      if (send) send.hidden = at !== total - 1;
+      if (bar) bar.style.width = ((at + 1) / total * 100) + "%";
+      if (pprog) pprog.setAttribute("aria-valuenow", String(at + 1));
+      if (plabel) plabel.textContent = "Step " + (at + 1) + " of " + total;
+      if (focus) {
+        var f = steps[at].querySelector("textarea, input, select");
+        if (f) f.focus({ preventScroll: true });
+        proposal.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
+      }
+    };
+    /* Mark every gap on the current step and focus the first. */
+    var stepOk = function () {
+      var first = null;
+      (pReq[at] || []).forEach(function (f) {
+        if (!f.el || !f.box) return;
+        if (pOk(f)) { f.box.removeAttribute("data-invalid"); return; }
+        f.box.setAttribute("data-invalid", "true");
+        if (!first) first = f.el;
+      });
+      if (first) {
+        first.focus();
+        first.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+        return false;
+      }
+      return true;
+    };
+    if (next) next.addEventListener("click", function () { if (stepOk()) show(at + 1, true); });
+    if (back) back.addEventListener("click", function () { show(at - 1, true); });
+    show(0, false);
+
+    var PNAMES = {
+      "story-series": "Premium Story", "single-story": "Single Story",
+      "channel-partner": "Channel Partner", "production-partner": "Production Partner",
+      "fractional-producer": "Fractional Producer"
+    };
+
+    proposal.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var trap = proposal.querySelector('input[name="_gotcha"]');
+      if (trap && trap.value) return;
+      /* Enter inside a field on an early step means "next", not "send". */
+      if (at < total - 1) { if (stepOk()) show(at + 1, true); return; }
+      if (!stepOk()) return;
+      /* The only other required step; if it was somehow skipped, go back. */
+      var wf = pReq[0][0];
+      if (wf && !pOk(wf)) { show(0, true); stepOk(); return; }
+
+      var data = {}, lists = {};
+      new FormData(proposal).forEach(function (v, k) {
+        if (k === "_gotcha") return;
+        v = String(v).trim();
+        if (!v) return;
+        if (k === "runs" || k === "needs") { (lists[k] = lists[k] || []).push(v); }
+        else data[k] = v;
+      });
+      if (lists.runs) data.runs = lists.runs.join(", ");
+      if (lists.needs) data.needs = lists.needs.join(", ");
+      if (data.package) data.package = PNAMES[data.package] || data.package;
+
+      var body = new URLSearchParams(), text = [];
+      body.append("_subject", "Proposal request" + (data.package ? ": " + data.package : ""));
+      Object.keys(data).forEach(function (k) {
+        body.append(k, data[k]);
+        text.push(k.replace(/_/g, " ") + ": " + data[k]);
+      });
+
+      var label = send ? send.innerHTML : "";
+      var failed = function () {
+        if (send) { send.disabled = false; send.innerHTML = label; }
+        var box = document.getElementById("proposal-failed");
+        var copy = document.getElementById("proposal-copy");
+        var mail = document.getElementById("proposal-mailto");
+        var joined = text.join("\n");
+        if (copy) copy.value = joined;
+        if (mail) mail.href = "mailto:" + (proposal.getAttribute("data-fallback-email") || "") +
+          "?subject=" + encodeURIComponent("Proposal request") + "&body=" + encodeURIComponent(joined.slice(0, 1800));
+        if (box) {
+          box.hidden = false;
+          box.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+        }
+      };
+      var done = function () {
+        proposal.hidden = true;
+        var pg = document.getElementById("p-progress"); if (pg) pg.hidden = true;
+        if (plabel) plabel.hidden = true;
+        var fb = document.getElementById("proposal-failed"); if (fb) fb.hidden = true;
+        var d = document.getElementById("proposal-done");
+        if (d) {
+          d.hidden = false;
+          d.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+        }
+      };
+      var endpoint = proposal.getAttribute("data-endpoint");
+      if (!endpoint) { failed(); return; }
+      if (send) { send.disabled = true; send.textContent = "Sending\u2026"; }
+      var hide = document.getElementById("proposal-failed"); if (hide) hide.hidden = true;
+
+      fetch(endpoint, { method: "POST", headers: { "Accept": "application/json" }, body: body })
+        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); done(); })
+        .catch(failed);
+    });
+  }
+
   /* ---------- YouTube poster fallback ----------
      Not every video has a maxresdefault.jpg. When one is missing YouTube
      does NOT 404 — it answers 200 with a 120x90 grey placeholder, so an

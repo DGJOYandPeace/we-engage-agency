@@ -128,10 +128,14 @@ These were decided. They are not in this repo, on purpose or by accident.
 
 ## 6. Open work
 
-1. Build `/proposal.html`, the stepped project form. Four links to it were
-   removed because they returned 404.
-2. Build and deploy the Cloudflare Worker. Needs the restored pricing config.
-3. Create the private repository and restore the lost files into it.
+1. `/proposal.html` is BUILT (2026-11-27, Basin, no price shown). Still to do:
+   decide whether to relink the second CTA on the offer cards (four links were
+   removed earlier because they 404ed).
+2. Build and deploy the quote Worker, after the pricing formula is worked out
+   in the private repo (`we-engage-private`). Every quote goes to David as a
+   draft; nothing auto-sends.
+3. Private repo exists (`we-engage-private`); restore `pricing.json` and the
+   other lost files into it from David's originals.
 4. Review the Work and About closing headlines ("Have something worth telling?",
    "Let's talk about your story"), which predate rule 13.
 5. The Education page has a "Why a reviewer should care" callout, the same

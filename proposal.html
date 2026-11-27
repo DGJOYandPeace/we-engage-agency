@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Request a Proposal — We Engage Agency</title>
+<meta name="description" content="Tell us about your project and we will prepare a proposal.">
+<!-- Unlisted by design: no nav link, noindex. Never shows a dollar figure.
+     The proposal is prepared by a person and sent by email. Nothing here
+     computes or displays a price. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/public/logos/wea-mark-round.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="navscrim" data-navscrim hidden></div>
+<header class="masthead">
+  <a class="masthead__mark" href="/" aria-label="We Engage Agency — home">
+    <img src="/public/logos/wea-mark-rectangle-transparent.png" alt="We Engage Agency">
+  </a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span class="nav__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav class="nav" id="primary-nav" data-open="false">
+    <a href="/">Home</a>
+    <a href="/education.html">Education</a>
+    <a href="/healthcare.html">Healthcare</a>
+    <a href="/work.html">Work</a>
+    <a href="/#offer">Offer</a>
+    <a href="/about.html">About</a>
+    <a class="btn btn--primary" href="/contact.html">Book a Discovery Call</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="pagehead">
+    <div class="shell">
+      <p class="eyebrow">Your proposal</p>
+      <h1 style="font-size:var(--step-4)">Tell us about the project</h1>
+      <p class="lede">Six short steps, about three minutes. A person here reads your answers and prepares a proposal, which comes to you by email.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="split" style="align-items:start">
+        <div class="split__text">
+
+          <div class="progress" id="p-progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Progress">
+            <div class="progress__bar" id="p-bar"></div>
+          </div>
+          <p class="progress__label" id="p-label" aria-live="polite">Step 1 of 6</p>
+
+          <form class="form brief" id="proposal" novalidate
+                data-endpoint="https://usebasin.com/f/d407cce43edb"
+                data-fallback-email="hi@weengageagency.com">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                   aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+            <fieldset class="pstep" data-step="1">
+              <legend class="brief__title">What is happening?</legend>
+              <div class="field" id="p-what-field">
+                <label for="p-what">What is happening, and what should the film do?</label>
+                <textarea id="p-what" name="what_is_happening" rows="4" required></textarea>
+                <span class="field__error">Please tell us a little about what is happening.</span>
+              </div>
+              <div class="field">
+                <label for="p-when">When does it need to be ready? <span class="opt">(optional)</span></label>
+                <textarea id="p-when" name="ready_by" rows="2"></textarea>
+                <span class="field__hint">A fixed event date, a season, or "no date yet". Please note anything that is a hard deadline.</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="pstep" data-step="2" hidden>
+              <legend class="brief__title">The people</legend>
+              <div class="field">
+                <label for="p-audience">Who needs to see it, and what should they do after? <span class="opt">(optional)</span></label>
+                <textarea id="p-audience" name="audience_and_action" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="p-voices">How many people will speak on camera? <span class="opt">(optional)</span></label>
+                <select id="p-voices" name="on_camera">
+                  <option value="">Select one</option>
+                  <option>One</option>
+                  <option>Two or three</option>
+                  <option>Four or more</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="pstep" data-step="3" hidden>
+              <legend class="brief__title">The shape of it</legend>
+              <fieldset class="choices">
+                <legend>Which describes it best?</legend>
+                <label class="check"><input type="radio" name="shape" value="One moment"><span>One moment</span></label>
+                <label class="check"><input type="radio" name="shape" value="A project with a timeline"><span>A project with a timeline</span></label>
+                <label class="check"><input type="radio" name="shape" value="Ongoing, all year"><span>Ongoing, all year</span></label>
+                <label class="check"><input type="radio" name="shape" value="We have our own crew and need a producer"><span>We have our own crew and need a producer</span></label>
+                <label class="check"><input type="radio" name="shape" value="Not sure yet"><span>Not sure yet</span></label>
+              </fieldset>
+              <fieldset class="choices">
+                <legend>Is the story clear?</legend>
+                <label class="check"><input type="radio" name="story_clarity" value="It is clear"><span>It is clear</span></label>
+                <label class="check"><input type="radio" name="story_clarity" value="We would like to shape it with you"><span>We would like to shape it with you</span></label>
+                <label class="check"><input type="radio" name="story_clarity" value="Not sure yet"><span>Not sure yet</span></label>
+              </fieldset>
+              <div class="field">
+                <label for="p-package">Leaning toward an engagement? <span class="opt">(optional)</span></label>
+                <select id="p-package" name="package">
+                  <option value="">Not sure yet</option>
+                  <option value="story-series">Premium Story</option>
+                  <option value="single-story">Single Story</option>
+                  <option value="channel-partner">Channel Partner (monthly episodes)</option>
+                  <option value="production-partner">Production Partner</option>
+                  <option value="fractional-producer">Fractional Producer</option>
+                </select>
+                <span class="field__hint">Pick the closest fit. We will confirm it in your proposal.</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="pstep" data-step="4" hidden>
+              <legend class="brief__title">Places and where it runs</legend>
+              <div class="field">
+                <label for="p-locs">How many locations? <span class="opt">(optional)</span></label>
+                <select id="p-locs" name="locations">
+                  <option value="">Select one</option>
+                  <option>One</option>
+                  <option>Two or three</option>
+                  <option>Four or more</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-outside">Is anything outside Los Angeles County? <span class="opt">(optional)</span></label>
+                <select id="p-outside" name="outside_la_county">
+                  <option value="">Select one</option>
+                  <option>No</option>
+                  <option>Yes</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <fieldset class="choices">
+                <legend>Where will it run?</legend>
+                <label class="check"><input type="checkbox" name="runs" value="Website"><span>Website</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Social"><span>Social</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Email"><span>Email</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Events"><span>Events</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Paid digital ads"><span>Paid digital ads</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Broadcast TV"><span>Broadcast TV</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="YouTube"><span>YouTube</span></label>
+                <label class="check"><input type="checkbox" name="runs" value="Internal or training"><span>Internal or training</span></label>
+              </fieldset>
+              <fieldset class="choices">
+                <legend>Any needs we should plan for?</legend>
+                <label class="check"><input type="checkbox" name="needs" value="Spanish subtitles"><span>Spanish subtitles</span></label>
+                <label class="check"><input type="checkbox" name="needs" value="A Spanish-language version"><span>A Spanish-language version</span></label>
+                <label class="check"><input type="checkbox" name="needs" value="Audio description and accessible files"><span>Audio description and accessible files</span></label>
+                <label class="check"><input type="checkbox" name="needs" value="None that we know of"><span>None that we know of</span></label>
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="pstep" data-step="5" hidden>
+              <legend class="brief__title">Decisions</legend>
+              <div class="field">
+                <label for="p-signoff">Who signs off, and how does budget get approved? <span class="opt">(optional)</span></label>
+                <textarea id="p-signoff" name="approval_and_budget" rows="3"></textarea>
+                <span class="field__hint">In your own words. Include any timing, such as a board meeting or a fiscal year.</span>
+              </div>
+              <div class="field">
+                <label for="p-more">Anything else we should know? <span class="opt">(optional)</span></label>
+                <textarea id="p-more" name="anything_else" rows="3"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="pstep" data-step="6" hidden>
+              <legend class="brief__title">Where should we send it?</legend>
+              <div class="field" id="p-name-field">
+                <label for="p-name">Your name</label>
+                <input type="text" id="p-name" name="name" autocomplete="name" required>
+                <span class="field__error">Please add your name.</span>
+              </div>
+              <div class="field" id="p-email-field">
+                <label for="p-email">Work email</label>
+                <input type="email" id="p-email" name="email" autocomplete="email" required>
+                <span class="field__error">Please add a valid email address.</span>
+              </div>
+              <div class="field" id="p-org-field">
+                <label for="p-org">Organization</label>
+                <input type="text" id="p-org" name="organization" autocomplete="organization" required>
+                <span class="field__error">Please add your organization.</span>
+              </div>
+              <div class="field">
+                <label for="p-phone">Phone <span class="opt">(optional)</span></label>
+                <input type="tel" id="p-phone" name="phone" autocomplete="tel">
+              </div>
+              <p class="formnote">We use this only to prepare your proposal.</p>
+            </fieldset>
+
+            <div class="pnav">
+              <button class="btn" type="button" id="p-back" hidden>&larr; Back</button>
+              <button class="btn btn--primary" type="button" id="p-next">Next <span class="arr">&rarr;</span></button>
+              <button class="btn btn--primary" type="submit" id="p-send" hidden>Send <span class="arr">&rarr;</span></button>
+            </div>
+          </form>
+
+          <div class="callout" id="proposal-done" hidden style="margin-top:2rem">
+            <p><strong>Thank you. We have it.</strong> A person reads your answers and prepares your proposal, which comes to you by email. If you would rather talk first, you can <a href="/contact.html">pick a time here</a>.</p>
+          </div>
+
+          <div class="callout" id="proposal-failed" hidden style="margin-top:2rem" role="alert">
+            <p><strong>That did not send.</strong> Nothing was lost. Please email your answers to <a id="proposal-mailto" href="mailto:hi@weengageagency.com">hi@weengageagency.com</a>, or copy them from here.</p>
+            <label class="sr-only" for="proposal-copy">Your answers</label>
+            <textarea id="proposal-copy" rows="8" readonly style="width:100%;margin-top:0.75rem"></textarea>
+          </div>
+
+        </div>
+
+        <div class="split__media">
+          <div class="callout">
+            <p>Tell us the moment, the people and where the film will live. We shape a proposal around that, and a person here checks every one before it reaches you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__grid">
+      <div class="foot__sig">
+        <p style="margin:0">We Engage Agency<br>Altadena, California</p>
+      </div>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="/education.html">Education</a>
+        <a href="/healthcare.html">Healthcare</a>
+        <a href="/work.html">Work</a>
+        <a href="/village-treasures.html">Village Treasures</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__bottom">
+      <p style="margin:0">&copy; <span id="year">2026</span> We Engage Agency. Founded 2015.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
