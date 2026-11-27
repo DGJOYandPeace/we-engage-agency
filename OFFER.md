@@ -49,7 +49,7 @@ House style: **no em dashes in new copy.** Client quotes are never restyled.
 | Film days | Two, across your project arc |
 | You receive | One hero film plus two Signature highlight videos from the same capture, and your full raw footage archive |
 | Delivery | 14 business days after your final film day. Rush in 7. |
-| Revisions | Revisions included. Additional rounds available if you'd like them. |
+| Revisions | One round of revisions included. Additional rounds available. |
 | Your time | The strategy call, scheduling the people on camera, two film days, virtual check-ins |
 | Where it runs | Web, social, email, events, paid digital. Broadcast Ready available for TV. |
 | What moves the price | Number of on-screen talent and locations, crew size, travel, rush delivery, Broadcast Ready. |
@@ -65,9 +65,9 @@ House style: **no em dashes in new copy.** Client quotes are never restyled.
 | Price | Starting at $8,750 |
 | Plain sentence | For a launch, an opening, a milestone. We spend a day with you and the people who built it, and deliver a film you'll be proud to put your name on. |
 | Film days | One |
-| You receive | One hero film, right around three minutes, plus your full raw footage archive |
+| You receive | One hero film, two to four minutes, plus your full raw footage archive |
 | Delivery | 14 business days after your film day. Rush in 7. |
-| Revisions | Revisions included. Additional rounds available if you'd like them. |
+| Revisions | One round of revisions included. Additional rounds available. |
 | Your time | A planning conversation, the film day, and virtual check-ins along the way |
 | Where it runs | Your website, social, email, events and paid digital ads |
 | Note | Hero film: your main film, the one that leads your website, launch or event. |
@@ -139,7 +139,7 @@ repository only.
 
 - On-screen titles, brand look carried through the edit
 - Captions when you need them, at no extra cost
-- Revisions included. Additional rounds available if you'd like them.
+- One round of revisions included. Additional rounds available.
 - Your full raw footage archive
 - Releases and consent handled by us
 - Certificate of insurance on request
@@ -247,12 +247,11 @@ only get between it and the reader. They collapse to stacked pairs below 560px.
 4. **No tier tells a first-time client it is not for them.**
 5. **No disclaimers.** State what a thing is; let the structure carry the
    distinction.
-6. **Lengths and counts are warm now, not fenced.** Round 3 traded precision
-   for tone on purpose: the hero film is "right around three minutes" rather
-   than "two to four", the highlight video dropped "60-second", and revisions
-   became "included, additional rounds available" rather than a count of two.
-   Each was a fence an earlier round put up deliberately, so if scope
-   conversations start drifting, this is the rule that moved.
+6. **Two fences are back up (2026-11-27).** A stated revision count (one
+   round included, additional rounds available) and a stated length range for
+   the hero film (two to four minutes). Round 3 had traded both for warmth,
+   "included" and "right around three minutes"; David reinstated them so scope
+   is clear on the page. The highlight video still states no length.
 7. **The second row is a fit test, not a feature.** Features belong in the
    spec rows.
 8. **No em dashes in new copy.** Client quotes are never restyled.
@@ -286,7 +285,7 @@ belong in it. The retired card's markup is kept verbatim at
 
 ## Open questions
 
-**Three scope fences came down in Round 3.** "Right around three minutes" is
+**Three scope fences came down in Round 3; two went back up on 2026-11-27 (see rule 6).** "Right around three minutes" is
 softer than "two to four minutes", "Signature highlight video" no longer
 states a length at all, and "revisions included" no longer states a number.
 That is a deliberate trade of precision for warmth and it reads better on the
