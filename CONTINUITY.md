@@ -75,8 +75,8 @@ Channel Partner track); `/qualify.html` and `/feedback.html` are the others.
   changed. The contact form and `js/site.js` map it to the new label.
 - Every card currently has one action, "Book a call about this". The
   proposal button was withdrawn because `/proposal.html` does not exist.
-- An Annual Partnership engagement exists but is **never public**: no card, no
-  price, no reachable `?package=`.
+- Annual Partnership is **not part of the offering** (retired 2026-11-27): no
+  card, no price, no reachable `?package=`.
 
 ### The hero and headline decisions
 - Hero: "Let's make the film that moves people forward." No eyebrow. Set low and

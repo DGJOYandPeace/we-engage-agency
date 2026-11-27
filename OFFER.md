@@ -258,9 +258,13 @@ only get between it and the reader. They collapse to stacked pairs below 560px.
 
 ---
 
-## Internal only: Annual Partnership
+## Retired: Annual Partnership
 
-**Not a public tier.** It is never a card, never a public price, never a
+**Retired 2026-11-27. Not part of the offering, public or internal.** The
+notes below are history. Anything about surfacing it in a proposal or on a call
+is void.
+
+**Was not a public tier.** It is never a card, never a public price, never a
 `?package=` value a prospect can reach. It surfaces on a discovery call, as a
 flag on a proposal that signals a recurring cadence, or as David's manual
 override before sending.

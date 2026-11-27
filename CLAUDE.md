@@ -32,9 +32,9 @@ feature → Village Treasures teaser → **`#offer`** → testimonials → CTA.
 - `/brief.html` is the unlisted deeper project brief: same Basin endpoint,
   never a dollar figure, a failed send keeps the answers and offers email.
 - `#offer` is the permission layer. Five public cards, one open at a time.
-  **Its copy is governed by `OFFER.md`, not by this file.** A further
-  engagement, Annual Partnership, exists but is never public: no card, no
-  price, no reachable `?package=`. It lives in `.private/ops-reference.md`.
+  **Its copy is governed by `OFFER.md`, not by this file.** Annual
+  Partnership is **not part of the offering** (retired 2026-11-27): no card,
+  no price, no reachable `?package=`, and nothing to surface in a proposal.
 - BTS mosaic replaced a portrait of David. The section claims people finish a
   shoot glad they said yes; the frames are that claim as evidence.
 
